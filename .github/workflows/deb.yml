@@ -28,7 +28,6 @@ jobs:
       name=`cat in/debian/changelog | head -1 | grep -o ^[^\ ]*`
       #
       mv in2/debian/patches in/debian/patches
-      mv in2/.pc in/.pc
       #
       if [ -z "`dpkg -s devscripts>/dev/null 2>&1 && echo x`" ]; then
        sudo apt install -y devscripts debhelper dh-python python3-all
@@ -43,7 +42,6 @@ jobs:
       cd in
       temp=../1 ../test/pyp/pypre
       files=( `cat impish` )
-      for var in "${files[@]}"; do mv ../in3/.pc/${var} .pc; done
       for var in "${files[@]}"; do mv ../in3/debian/patches/${var} debian/patches; done
       debuild -S -us -uc -d
    - name: unsigned debs
